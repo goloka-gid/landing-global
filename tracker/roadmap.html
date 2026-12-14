@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой маршрут движения — Мир Элли</title>
+<meta name="description" content="Интерактивная карта прохождения курса медитаций «Мир Элли» с трекером прогресса.">
+<meta name="theme-color" content="#8A2BE2">
+<style>
+:root {
+  --purple: #8A2BE2;
+  --purple-deep: #6A1FB0;
+  --purple-light: #B084EE;
+  --gold: #DAA520;
+  --gold-light: #F4D35E;
+  --teal: #20B2AA;
+  --bg: #FAF6FF;
+  --card: #FFFFFF;
+  --text: #2D1B4E;
+  --text-muted: #6B5B8A;
+  --border: #E8DEF5;
+  --locked: #C9BDD9;
+  --success: #4CAF50;
+  --shadow: 0 4px 16px rgba(138, 43, 226, 0.12);
+  --shadow-lg: 0 10px 40px rgba(138, 43, 226, 0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #F5EEFF 0%, #FFF8E7 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--purple-deep) 0%, var(--purple) 60%, var(--purple-light) 100%);
+  color: #fff;
+  padding: 32px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
+  opacity: 0.5;
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -50px; left: -30px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity: 0.35;
+}
+
+header h1 {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+header h1 .emoji { font-size: 0.9em; }
+header p {
+  margin-top: 8px;
+  font-size: clamp(13px, 2.5vw, 16px);
+  opacity: 0.92;
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* PROGRESS BAR */
+.progress-wrap {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.progress-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--purple-deep);
+}
+.progress-percent {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.progress-bar {
+  height: 12px;
+  background: #ECE3F7;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple) 0%, var(--purple-light) 50%, var(--gold) 100%);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  animation: shimmer 2.5s infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+  background: var(--card);
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  line-height: 1.3;
+}
+.tab-btn:hover { background: #F5EEFF; }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.35);
+}
+.tab-btn.support.active {
+  background: linear-gradient(135deg, var(--teal) 0%, #4FD1C5 100%);
+  box-shadow: 0 4px 12px rgba(32, 178, 170, 0.35);
+}
+.tab-btn .icon { font-size: 18px; }
+
+/* DAY CARD */
+.day-card {
+  background: var(--card);
+  border-radius: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.day-card.completed {
+  border-color: var(--success);
+  background: linear-gradient(135deg, #F0FBF1 0%, #FFFFFF 70%);
+}
+
+.day-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.day-number {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-light) 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(138, 43, 226, 0.3);
+}
+.day-card.completed .day-number {
+  background: linear-gradient(135deg, var(--success) 0%, #66BB6A 100%);
+}
+.day-info { flex: 1; min-width: 0; }
+.day-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.day-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.day-progress-mini {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--purple);
+  font-weight: 700;
+  background: #F5EEFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.day-card.completed .day-progress-mini {
+  background: #E8F5E9;
+  color: var(--success);
+}
+.day-toggle {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+}
+.day-card.expanded .day-toggle { transform: rotate(180deg); }
+
+/* STEPS */
+.day-steps {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  background: #FBF8FF;
+}
+.day-card.expanded .day-steps {
+  max-height: 2000px;
+  border-top: 1px dashed var(--border);
+}
+
+.steps-list {
+  padding: 8px 12px 16px 12px;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  transition: all 0.2s;
+  cursor: pointer;
+  position: relative;
+}
+.step:hover:not(.locked) {
+  background: #F5EEFF;
+}
+.step + .step {
+  border-top: 1px solid #F0E8F8;
+}
+
+.step-checkbox {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--purple);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+.step.done .step-checkbox {
+  background: linear-gradient(135deg, var(--success) 0%, #66BB6A 100%);
+  border-color: var(--success);
+}
+.step-checkbox svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.step.done .step-checkbox svg { opacity: 1; }
+
+.step-content {
+  flex: 1;
+  min-width: 0;
+}
+.step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.step-title .step-icon { font-size: 16px; }
+.step-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple);
+  text-decoration: none;
+  margin-top: 6px;
+  padding: 5px 12px;
+  background: #F5EEFF;
+  border-radius: 999px;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+}
+.step-link:hover {
+  background: var(--purple);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.step-link.teal { color: var(--teal); background: #E6FAF9; border-color: #B7E8E5; }
+.step-link.teal:hover { background: var(--teal); color: #fff; }
+.step-link.telegram { color: #0088CC; background: #E6F4FB; border-color: #B7DDEF; }
+.step-link.telegram:hover { background: #0088CC; color: #fff; }
+
+/* LOCKED STEPS */
+.step.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.step.locked .step-checkbox {
+  border-color: var(--locked);
+  background: #F5F0FA;
+}
+.step.locked:hover { background: transparent; }
+.step.locked .step-title::after {
+  content: "🔒";
+  margin-left: 6px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* SUPPORT GROUP STEP */
+.step.support-step {
+  background: linear-gradient(90deg, #E6FAF9 0%, transparent 100%);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding-left: 13px;
+}
+.step.support-step .step-checkbox {
+  border-color: var(--teal);
+}
+.step.support-step.done .step-checkbox {
+  background: linear-gradient(135deg, var(--teal) 0%, #4FD1C5 100%);
+  border-color: var(--teal);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+footer a {
+  color: var(--purple);
+  text-decoration: none;
+  font-weight: 600;
+}
+.reset-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 9px 22px;
+  background: #fff;
+  color: #C62828;
+  border: 1px solid #FFCDD2;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.reset-btn:hover {
+  background: #C62828;
+  color: #fff;
+  border-color: #C62828;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  header { padding: 24px 14px 20px; }
+  .container { padding: 16px 10px 60px; }
+  .tab-btn { font-size: 12px; padding: 12px 8px; }
+  .tab-btn .icon { font-size: 16px; }
+  .day-header { padding: 14px 14px; gap: 10px; }
+  .day-number { width: 38px; height: 38px; font-size: 14px; }
+  .day-title { font-size: 14px; }
+  .day-progress-mini { font-size: 11px; padding: 3px 8px; }
+  .step { padding: 10px 8px; gap: 10px; }
+  .step-title { font-size: 13px; }
+  .step-desc { font-size: 11px; }
+  .progress-wrap { padding: 14px 16px; }
+}
+
+/* CONFETTI for day completion */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(76, 175, 80, 0.5); }
+  100% { transform: scale(1); }
+}
+.day-card.just-completed {
+  animation: pop 0.6s ease;
+}
+
+/* Tab content fade */
+.tab-content { display: none; animation: fadeIn 0.3s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="emoji">🌸</span> Мой маршрут движения <span class="emoji">🌸</span></h1>
+  <p>Интерактивная карта прохождения курса «Мир Элли» — отмечай каждый шаг и наблюдай, как продвигается твоё погружение</p>
+</header>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-title" id="progressLabel">Общий прогресс курса</span>
+      <span class="progress-percent" id="progressPercent">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="regular" id="tabRegular">
+      <span class="icon">🌿</span>
+      <span>Обычное прохождение</span>
+    </button>
+    <button class="tab-btn support" data-tab="support" id="tabSupport">
+      <span class="icon">💜</span>
+      <span>Группа сопровождения</span>
+    </button>
+  </div>
+
+  <!-- REGULAR TAB -->
+  <div class="tab-content active" id="content-regular">
+    <div id="daysContainerRegular"></div>
+  </div>
+
+  <!-- SUPPORT TAB -->
+  <div class="tab-content" id="content-support">
+    <div id="daysContainerSupport"></div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Прогресс сохраняется в твоём браузере (localStorage) — данные не передаются на сервер.<br>
+  Если сменишь устройство — прогресс нужно будет отметить заново.</p>
+  <p style="margin-top:10px;">Вопросы по доступу к следующему дню — пиши <a href="https://t.me/golokeshvaradas" target="_blank">@golokeshvaradas</a></p>
+  <button class="reset-btn" id="resetBtn">↺ Сбросить весь прогресс</button>
+</footer>
+
+<script>
+// ===== ДАННЫЕ КУРСА =====
+const COURSE_URL = "https://goloka-gid.github.io/goloka-course/";
+
+const DAYS = [
+  { n: 1,  title: "День 1 · Волшебная Кисть 🖌️",       sub: "Рисуем внутренний мир — первый штрих пути" },
+  { n: 2,  title: "День 2 · Зеркало Мечты 🪞",        sub: "Загляни в свой истинный образ" },
+  { n: 3,  title: "День 3 · Компас Намерений 🧭",     sub: "Направление твоих желаний и намерений" },
+  { n: 4,  title: "День 4 · Сундук Благодарностей 📦", sub: "Собираем благодарности — копим свет внутри" },
+  { n: 5,  title: "День 5 · Амулет Силы 🧿",          sub: "Внутренняя опора и защита" },
+  { n: 6,  title: "День 6 · Волшебный Пояс 🎗️",      sub: "Опора, равновесие и мягкая поддержка" },
+  { n: 7,  title: "День 7 · Щит Настойчивости 🛡️",   sub: "Продолжать, даже когда трудно" },
+  { n: 8,  title: "День 8 · Мост Радости 🌈",        sub: "Соединяемся с радостью и переводим через неё" },
+  { n: 9,  title: "День 9 · Ловец Мыслей 🕸️",        sub: "Работаем с потоком мыслей бережно" },
+  { n: 10, title: "День 10 · Волшебная Кнопка 🔘",   sub: "Финал — интеграция всего пройденного пути" }
+];
+
+// =====================================================================
+// ССЫЛКИ НА ЗАПИСИ TELEGRAM ДЛЯ КАЖДОГО ДНЯ
+// =====================================================================
+// Заполни три ссылки для каждого дня:
+//   meeting — запись основной встречи по этому дню
+//   friday  — запись пятничной встречи (разбор и ответы) по этому дню
+//   support — запись группы сопровождения по этому дню
+//
+// Если ссылки пока нет — оставь пустую строку "",
+// тогда будет показана ссылка по умолчанию на @golokeshvaradas.
+// =====================================================================
+const DAY_LINKS = [
+  { n: 1,  meeting: "", friday: "", support: "" },
+  { n: 2,  meeting: "", friday: "", support: "" },
+  { n: 3,  meeting: "", friday: "", support: "" },
+  { n: 4,  meeting: "", friday: "", support: "" },
+  { n: 5,  meeting: "", friday: "", support: "" },
+  { n: 6,  meeting: "", friday: "", support: "" },
+  { n: 7,  meeting: "", friday: "", support: "" },
+  { n: 8,  meeting: "", friday: "", support: "" },
+  { n: 9,  meeting: "", friday: "", support: "" },
+  { n: 10, meeting: "", friday: "", support: "" }
+];
+
+const DEFAULT_TG = "https://t.me/c/3948520990/3";        // для пустых ссылок на записи
+const CONTACT_TG = "https://t.me/golokeshvaradas";          // для связи с преподавателем
+
+function dayLink(dayNum, key) {
+  const entry = DAY_LINKS.find(d => d.n === dayNum);
+  if (!entry) return DEFAULT_TG;
+  const v = entry[key];
+  return (v && v.length > 0) ? v : DEFAULT_TG;
+}
+
+// Шаги для обычного прохождения (порядковый индекс = 0..N-1)
+const STEPS_REGULAR = [
+  { icon: "🌐", title: "Открыть курс и перейти к этому дню",
+    desc: "Зайди на сайт курса и открой текущий день.",
+    link: { text: "Открыть курс", url: COURSE_URL, type: "" } },
+  { icon: "📖", title: "Прочитать / послушать сказку",
+    desc: "Сказочная история с Элли для этого дня.",
+    link: { text: "К разделу «Сказка»", url: COURSE_URL, type: "" } },
+  { icon: "🎬", title: "Посмотреть видео-анимацию",
+    desc: "Короткая анимация по мотивам сказки дня.",
+    link: { text: "К видео дня", url: COURSE_URL, type: "" } },
+  { icon: "🎵", title: "Песня (по желанию)",
+    desc: "Песенка-настрой дня — можно послушать, если откликается.",
+    link: { text: "К песне", url: COURSE_URL, type: "teal" } },
+  { icon: "🧒", title: "Детская медитация",
+    desc: "Короткая медитация для ребёнка (или внутреннего ребёнка).",
+    link: { text: "К детской медитации", url: COURSE_URL, type: "" } },
+  { icon: "🧘", title: "Взрослая медитация",
+    desc: "Углублённая медитация для взрослых.",
+    link: { text: "К взрослой медитации", url: COURSE_URL, type: "" } },
+  { icon: "🖼️", title: "Презентация дня",
+    desc: "Слайды-карточки с образами дня.",
+    link: { text: "К презентации", url: COURSE_URL, type: "" } },
+  { icon: "📅", title: "Запись встречи",
+    desc: "Первая встреча группы по этому дню.",
+    link: { text: "Запись в Telegram", url: "{{MEETING}}", type: "telegram" } },
+  { icon: "📅", title: "Запись встречи",
+    desc: "Вторая встреча группы по этому дню.",
+    link: { text: "Запись в Telegram", url: "{{FRIDAY}}", type: "telegram" } },
+  { icon: "✍️", title: "Ответить на домашнее задание",
+    desc: "Открой вопросы домашнего задания и ответь на них.",
+    link: { text: "К домашнему заданию", url: COURSE_URL, type: "" } },
+  { icon: "📤", title: "Отправить домашнее задание",
+    desc: "Нажми кнопку «Отправить» в форме домашнего задания.",
+    link: { text: "К форме отправки", url: COURSE_URL, type: "" } },
+  { icon: "🔓", title: "Получить доступ к следующему дню",
+    desc: "Дождись открытия следующего дня. Если доступа нет — напиши в Telegram.",
+    link: { text: "Написать @golokeshvaradas", url: CONTACT_TG, type: "telegram" } }
+];
+
+// Дополнительный шаг для группы сопровождения
+// Вставляется ПОСЛЕ первой встречи (понедельник) и ДО второй встречи (пятница),
+// потому что группа сопровождения проходила в среду — хронологический порядок.
+const STEP_SUPPORT = {
+  icon: "💜",
+  title: "Посмотреть запись группы сопровождения",
+  desc: "Встреча группы сопровождения в среду по этому дню.",
+  link: { text: "Запись сопровождения", url: "{{SUPPORT}}", type: "telegram" }
+};
+
+// ===== LOCALSTORAGE =====
+const STORAGE_KEY = "elli_roadmap_progress_v1";
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { regular: {}, support: {} };
+    const data = JSON.parse(raw);
+    if (!data.regular) data.regular = {};
+    if (!data.support) data.support = {};
+    return data;
+  } catch (e) {
+    return { regular: {}, support: {} };
+  }
+}
+
+function saveProgress(p) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+  catch (e) { console.warn("Не удалось сохранить прогресс:", e); }
+}
+
+let progress = loadProgress();
+
+// ===== RENDER =====
+function buildStepsList(dayNum, mode) {
+  let steps;
+  if (mode === "support") {
+    steps = [...STEPS_REGULAR];
+    // Вставляем шаг группы сопровождения ПОСЛЕ первой встречи (индекс 7)
+    // и ДО второй встречи (пятница) — хронология Пн → Ср → Пт.
+    steps.splice(8, 0, STEP_SUPPORT);
+  } else {
+    steps = STEPS_REGULAR;
+  }
+  return steps;
+}
+
+function getDoneArray(dayNum, mode) {
+  const set = progress[mode][String(dayNum)];
+  if (!set) return [];
+  return set; // массив индексов done
+}
+
+function isStepDone(dayNum, mode, stepIndex) {
+  const set = progress[mode][String(dayNum)];
+  return !!(set && set.includes(stepIndex));
+}
+
+function isStepLocked(dayNum, mode, stepIndex) {
+  if (stepIndex === 0) return false;
+  return !isStepDone(dayNum, mode, stepIndex - 1);
+}
+
+function toggleStep(dayNum, mode, stepIndex) {
+  if (isStepLocked(dayNum, mode, stepIndex)) return;
+  const key = String(dayNum);
+  if (!progress[mode][key]) progress[mode][key] = [];
+  const arr = progress[mode][key];
+  const i = arr.indexOf(stepIndex);
+  if (i >= 0) arr.splice(i, 1);
+  else arr.push(stepIndex);
+  saveProgress(progress);
+}
+
+function isDayCompleted(dayNum, mode) {
+  const steps = buildStepsList(dayNum, mode);
+  const arr = getDoneArray(dayNum, mode);
+  return arr.length >= steps.length;
+}
+
+function renderDay(dayNum, mode) {
+  const day = DAYS.find(d => d.n === dayNum);
+  if (!day) return "";
+  const steps = buildStepsList(dayNum, mode);
+  const doneArr = getDoneArray(dayNum, mode);
+  const doneCount = doneArr.length;
+  const totalCount = steps.length;
+  const completed = doneCount >= totalCount;
+  const expanded = doneCount > 0 && !completed; // auto-expand in-progress days
+
+  const stepsHTML = steps.map((s, idx) => {
+    const done = isStepDone(dayNum, mode, idx);
+    const locked = isStepLocked(dayNum, mode, idx);
+    const isSupportStep = (mode === "support" && s === STEP_SUPPORT);
+    // Подставляем ссылки на записи для конкретного дня
+    let stepUrl = s.link ? s.link.url : "";
+    if (stepUrl === "{{MEETING}}") stepUrl = dayLink(dayNum, "meeting");
+    else if (stepUrl === "{{FRIDAY}}")  stepUrl = dayLink(dayNum, "friday");
+    else if (stepUrl === "{{SUPPORT}}")  stepUrl = dayLink(dayNum, "support");
+    const linkHTML = s.link ? `<a class="step-link ${s.link.type || ''}" href="${stepUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ ${s.link.text}</a>` : "";
+    return `
+      <li class="step ${done ? 'done' : ''} ${locked ? 'locked' : ''} ${isSupportStep ? 'support-step' : ''}"
+          data-day="${dayNum}" data-mode="${mode}" data-step="${idx}">
+        <div class="step-checkbox">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="step-content">
+          <div class="step-title"><span class="step-icon">${s.icon}</span> ${s.title}</div>
+          <div class="step-desc">${s.desc}</div>
+          ${linkHTML}
+        </div>
+      </li>`;
+  }).join("");
+
+  return `
+    <div class="day-card ${completed ? 'completed' : ''} ${expanded ? 'expanded' : ''}"
+         data-day="${dayNum}" data-mode="${mode}">
+      <div class="day-header" onclick="toggleDay(this)">
+        <div class="day-number">${completed ? '✓' : day.n}</div>
+        <div class="day-info">
+          <div class="day-title">${day.title}</div>
+          <div class="day-subtitle">${day.sub}</div>
+        </div>
+        <div class="day-progress-mini">${doneCount}/${totalCount}</div>
+        <div class="day-toggle">▼</div>
+      </div>
+      <div class="day-steps">
+        <ul class="steps-list">${stepsHTML}</ul>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  const regHTML = DAYS.map(d => renderDay(d.n, "regular")).join("");
+  const supHTML = DAYS.map(d => renderDay(d.n, "support")).join("");
+  document.getElementById("daysContainerRegular").innerHTML = regHTML;
+  document.getElementById("daysContainerSupport").innerHTML = supHTML;
+  updateProgressBar();
+  attachStepListeners();
+}
+
+function attachStepListeners() {
+  document.querySelectorAll(".step").forEach(el => {
+    el.addEventListener("click", function(e) {
+      if (e.target.closest(".step-link")) return; // не переключаем чекбокс при клике на ссылку
+      const day = parseInt(this.dataset.day, 10);
+      const mode = this.dataset.mode;
+      const step = parseInt(this.dataset.step, 10);
+      if (isStepLocked(day, mode, step)) return;
+      toggleStep(day, mode, step);
+      // перерисовать только эту карточку
+      const card = this.closest(".day-card");
+      const wasCompleted = card.classList.contains("completed");
+      const newHTML = renderDay(day, mode);
+      const tmp = document.createElement("div");
+      tmp.innerHTML = newHTML.trim();
+      const newCard = tmp.firstChild;
+      // сохранить expanded состояние (карточка должна быть раскрыта после клика)
+      newCard.classList.add("expanded");
+      card.replaceWith(newCard);
+      // проверить completion
+      const nowCompleted = newCard.classList.contains("completed");
+      if (!wasCompleted && nowCompleted) {
+        newCard.classList.add("just-completed");
+        setTimeout(() => newCard.classList.remove("just-completed"), 700);
+      }
+      // перепривязать клики на новой карточке
+      newCard.querySelectorAll(".step").forEach(s => attachStepClick(s));
+      updateProgressBar();
+    });
+  });
+}
+
+function attachStepClick(el) {
+  el.addEventListener("click", function(e) {
+    if (e.target.closest(".step-link")) return;
+    const day = parseInt(this.dataset.day, 10);
+    const mode = this.dataset.mode;
+    const step = parseInt(this.dataset.step, 10);
+    if (isStepLocked(day, mode, step)) return;
+    toggleStep(day, mode, step);
+    const card = this.closest(".day-card");
+    const wasCompleted = card.classList.contains("completed");
+    const newHTML = renderDay(day, mode);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = newHTML.trim();
+    const newCard = tmp.firstChild;
+    newCard.classList.add("expanded");
+    card.replaceWith(newCard);
+    const nowCompleted = newCard.classList.contains("completed");
+    if (!wasCompleted && nowCompleted) {
+      newCard.classList.add("just-completed");
+      setTimeout(() => newCard.classList.remove("just-completed"), 700);
+    }
+    newCard.querySelectorAll(".step").forEach(s => attachStepClick(s));
+    updateProgressBar();
+  });
+}
+
+function toggleDay(headerEl) {
+  const card = headerEl.closest(".day-card");
+  card.classList.toggle("expanded");
+}
+
+function updateProgressBar() {
+  const mode = document.querySelector(".tab-btn.active").dataset.tab;
+  const allSteps = DAYS.reduce((sum, d) => sum + buildStepsList(d.n, mode).length, 0);
+  const doneSteps = DAYS.reduce((sum, d) => sum + getDoneArray(d.n, mode).length, 0);
+  const percent = allSteps === 0 ? 0 : Math.round((doneSteps / allSteps) * 100);
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressPercent").textContent = percent + "%";
+  const label = mode === "support"
+    ? "Прогресс группы сопровождения"
+    : "Общий прогресс курса";
+  document.getElementById("progressLabel").textContent = label;
+}
+
+// TABS
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+    document.getElementById("content-" + btn.dataset.tab).classList.add("active");
+    updateProgressBar();
+  });
+});
+
+// RESET
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Точно сбросить весь прогресс? Это действие нельзя отменить.")) {
+    progress = { regular: {}, support: {} };
+    saveProgress(progress);
+    renderAll();
+  }
+});
+
+// INIT
+renderAll();
+
+// Авто-раскрыть первый незавершённый день в обычной вкладке
+(function autoOpenFirst() {
+  const firstCard = document.querySelector("#daysContainerRegular .day-card:not(.completed)");
+  if (firstCard) firstCard.classList.add("expanded");
+})();
+</script>
+
+</body>
+</html>
