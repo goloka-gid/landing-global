@@ -99,6 +99,11 @@ header p {
   box-shadow: var(--shadow);
   margin-bottom: 24px;
   border: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* Усиленная тень когда панель «прилипает» к верху при прокрутке */
+  transition: box-shadow 0.2s;
 }
 .progress-top {
   display: flex;
@@ -552,16 +557,16 @@ const DAYS = [
 // тогда будет показана ссылка по умолчанию на @golokeshvaradas.
 // =====================================================================
 const DAY_LINKS = [
-  { n: 1,  meeting: "https://t.me/c/3948520990/3/64", friday: "https://t.me/c/3948520990/3/106", support: "https://t.me/c/3948520990/3/98" },
-  { n: 2,  meeting: "https://t.me/c/3948520990/3/142", friday: "https://t.me/c/3948520990/3/190", support: "https://t.me/c/4391396593/3/34" },
-  { n: 3,  meeting: "https://t.me/c/3948520990/3/223", friday: "https://t.me/c/3948520990/3/256", support: "https://t.me/c/4391396593/3/77" },
-  { n: 4,  meeting: "https://t.me/c/3948520990/3/288", friday: "https://t.me/c/3948520990/3/329", support: "https://t.me/c/4391396593/3/115" },
-  { n: 5,  meeting: "https://t.me/c/3948520990/3/365", friday: "https://t.me/c/3948520990/3/399", support: "https://t.me/c/4391396593/3/148" },
-  { n: 6,  meeting: "https://t.me/c/3948520990/3/432", friday: "https://t.me/c/3948520990/3/457", support: "https://t.me/c/4391396593/3/187" },
-  { n: 7,  meeting: "https://t.me/c/3948520990/3/485", friday: "https://t.me/c/3948520990/3/514", support: "https://t.me/c/4391396593/3/215" },
-  { n: 8,  meeting: "https://t.me/c/3948520990/3/537", friday: "https://t.me/c/3948520990/3/566", support: "https://t.me/c/4391396593/3/241" },
-  { n: 9,  meeting: "https://t.me/c/3948520990/3/582", friday: "https://t.me/c/3948520990/3/582", support: "https://t.me/c/4391396593/3/242" },
-  { n: 10, meeting: "https://t.me/c/3948520990/3/582", friday: "https://t.me/c/3948520990/3/582", support: "https://t.me/c/4391396593/3/242" }
+  { n: 1,  meeting: "", friday: "", support: "" },
+  { n: 2,  meeting: "", friday: "", support: "" },
+  { n: 3,  meeting: "", friday: "", support: "" },
+  { n: 4,  meeting: "", friday: "", support: "" },
+  { n: 5,  meeting: "", friday: "", support: "" },
+  { n: 6,  meeting: "", friday: "", support: "" },
+  { n: 7,  meeting: "", friday: "", support: "" },
+  { n: 8,  meeting: "", friday: "", support: "" },
+  { n: 9,  meeting: "", friday: "", support: "" },
+  { n: 10, meeting: "", friday: "", support: "" }
 ];
 
 const DEFAULT_TG = "https://t.me/c/3948520990/3";        // для пустых ссылок на записи
