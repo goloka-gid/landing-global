@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141c35">
+<meta name="description" content="Личный кабинет партнёра курса «Мир Элли» — ваша реферальная ссылка, промокод и статистика приглашений.">
+<title>Кабинет партнёра — Мир Элли</title>
+<style>
+:root {
+  --navy: #141c35;
+  --navy-2: #1a2342;
+  --violet: #332b51;
+  --gold: #f1cf7a;
+  --gold-dim: #c9a85e;
+  --ink: #252c40;
+  --muted: #5c6272;
+  --paper: #f7f5f0;
+  --line: #dedbd4;
+  --white: #fff;
+  --radius: 12px;
+  --success: #4caf50;
+  --success-bg: #e8f5e9;
+  --warning: #b79a50;
+  --warning-bg: #fff3df;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+a { color: inherit; text-underline-offset: 4px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #786027;
+  outline-offset: 4px;
+}
+
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.025em; }
+p + p { margin-top: 12px; }
+
+.wrap { width: min(960px, calc(100% - 64px)); margin: auto; }
+
+/* HEADER (тёмный hero, как в трекере) */
+header.top {
+  background: var(--navy);
+  color: #faf3e5;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+.top-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  font: 22px Georgia, serif;
+  text-decoration: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  color: #faf3e5;
+}
+.brand .star { color: var(--gold); font-size: 28px; }
+.back {
+  font-size: 14px;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: #eee3ce;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(115deg, var(--navy) 45%, var(--violet));
+  color: #fff7e4;
+  padding: 56px 0 48px;
+}
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--gold);
+  line-height: 1.5;
+}
+.hero h1 {
+  font: clamp(40px, 5vw, 56px)/1 Georgia, serif;
+  letter-spacing: -0.04em;
+  margin: 14px 0 16px;
+}
+.hero h1 em { font-weight: 400; color: var(--gold); font-style: italic; }
+.hero .lead {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #e1deea;
+  max-width: 620px;
+}
+
+/* CONTENT */
+.content { padding: 32px 0 48px; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.card h2 { margin-bottom: 4px; }
+.card h3 { font-size: 18px; margin-bottom: 12px; }
+.card .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--gold-dim);
+}
+
+/* LINK BLOCK */
+.link-block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.link-block:first-of-type { border-top: 0; padding-top: 0; }
+.link-block .label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.link-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.link-row input {
+  flex: 1;
+  min-width: 240px;
+  font-family: "SF Mono", "Consolas", "Menlo", monospace;
+  font-size: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafaf7;
+  color: var(--ink);
+  min-height: 48px;
+}
+.btn {
+  min-height: 48px;
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 650;
+  border: 1px solid transparent;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  border: 1px solid var(--gold-dim);
+}
+.btn-primary:hover { background: #f8dc96; }
+.btn-secondary {
+  background: var(--white);
+  color: var(--ink);
+  border-color: #b5b4b8;
+}
+.btn-secondary:hover { background: #f0ede7; }
+.btn-dark {
+  background: var(--navy);
+  color: #fff7e4;
+}
+.btn-dark:hover { background: var(--navy-2); }
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* PROMO CODE BLOCK */
+.promo-block {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--violet) 100%);
+  color: #fff7e4;
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.promo-block .label-light {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.promo-code {
+  font: 700 32px/1 Georgia, serif;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  word-break: break-all;
+}
+.promo-block .hint-light {
+  font-size: 13px;
+  color: #c2bfd0;
+  margin-top: 8px;
+  max-width: 380px;
+}
+
+/* STATS GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  text-align: center;
+}
+.stat-card.gold {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--violet) 100%);
+  color: #fff7e4;
+  border-color: transparent;
+}
+.stat-num {
+  font: 700 36px/1 Georgia, serif;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.stat-card.gold .stat-num { color: var(--gold); }
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+.stat-card.gold .stat-label { color: #c2bfd0; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+thead th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--line);
+  font-weight: 650;
+}
+tbody td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafaf7; }
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tag-paid { background: var(--success-bg); color: #2e7d32; }
+.tag-pending { background: var(--warning-bg); color: #6d4c1f; }
+.empty {
+  border: 1px dashed #bcb8af;
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty p { max-width: 480px; margin: 6px auto 0; }
+
+/* LOGIN FORM */
+.login-card {
+  max-width: 480px;
+  margin: 40px auto;
+  text-align: center;
+}
+.login-card input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: "SF Mono", "Consolas", "Menlo", monospace;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.login-card input:focus { border-color: var(--gold-dim); }
+.login-card .btn { width: 100%; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: var(--navy);
+  color: #fff8e7;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(20,28,53,0.25);
+  max-width: min(560px, calc(100% - 32px));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+/* ERROR */
+.error-box {
+  background: var(--error-bg);
+  border: 1px solid #f5c6c0;
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: var(--error);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* LOADING */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--muted);
+}
+.spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* HIDDEN */
+[hidden] { display: none !important; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 32px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 40px 0 32px; }
+  .top-inner { min-height: 64px; }
+  .brand { font-size: 18px; gap: 8px; }
+  .back { font-size: 13px; }
+  .wrap { width: calc(100% - 32px); }
+  .card { padding: 20px 18px; }
+  .promo-block { padding: 20px 18px; }
+  .promo-code { font-size: 26px; }
+  .stat-num { font-size: 28px; }
+  table { font-size: 13px; }
+  thead th, tbody td { padding: 10px 8px; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 16px 10px; }
+  .stat-num { font-size: 24px; }
+  .promo-code { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../students.html"><span class="star">★</span> Мир Элли</a>
+    <a class="back" href="../students.html">← Студентам</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Партнёрская программа</p>
+    <h1>Кабинет <em>партнёра</em></h1>
+    <p class="lead">Ваша реферальная ссылка, промокод и статистика приглашений — в одном месте. Делитесь ссылкой, и каждый приглашённый получает скидку 10%, а вы — комиссию 10% с оплаты.</p>
+  </div>
+</section>
+
+<main class="wrap content">
+
+  <!-- Состояние: загрузка -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <span>Загружаем ваш кабинет…</span>
+  </div>
+
+  <!-- Состояние: форма входа (если нет токена) -->
+  <div id="login-section" hidden>
+    <div class="card login-card">
+      <p class="eyebrow">Вход в кабинет</p>
+      <h2 style="margin: 8px 0 16px;">Введите ваш токен доступа</h2>
+      <p class="hint" style="margin-bottom: 20px;">Токен — это длинная строка из вашей персональной ссылки.<br>Если у вас есть ссылка вида <code>?p=abcdef...</code> — просто откройте её.</p>
+      <input type="text" id="token-input" placeholder="Например: 6df5cc81089a415c94da6f8b" autocomplete="off">
+      <button class="btn btn-primary" id="login-btn">Войти →</button>
+      <div id="login-error" class="error-box" hidden style="margin-top: 16px;"></div>
+    </div>
+  </div>
+
+  <!-- Состояние: ошибка -->
+  <div id="error-section" hidden>
+    <div class="card">
+      <p class="eyebrow" style="color: var(--error);">Ошибка</p>
+      <h2 id="error-title" style="margin: 8px 0 12px;">Не удалось загрузить кабинет</h2>
+      <p id="error-text" style="color: var(--muted);"></p>
+      <button class="btn btn-secondary" id="retry-btn" style="margin-top: 16px;">Попробовать снова</button>
+    </div>
+  </div>
+
+  <!-- Состояние: дашборд -->
+  <div id="dashboard" hidden>
+
+    <!-- Hero card: ссылка + промокод -->
+    <div class="card">
+      <p class="eyebrow">Добро пожаловать</p>
+      <h2 id="partner-name" style="font-size: 28px; margin: 6px 0 18px;">—</h2>
+
+      <div class="link-block">
+        <p class="label">Ваша реферальная ссылка</p>
+        <div class="link-row">
+          <input type="text" id="ref-link" readonly>
+          <button class="btn btn-primary" id="copy-link">Копировать</button>
+        </div>
+        <p class="hint">Делитесь этой ссылкой в Telegram, WhatsApp, соцсетях. Кто перейдёт по ней — получит скидку 10% на курс.</p>
+      </div>
+
+      <div class="link-block">
+        <p class="label">Ваш промокод</p>
+        <div class="promo-block">
+          <div>
+            <div class="label-light">Скидка 10% для приглашённых</div>
+            <div class="promo-code" id="promo-code">—</div>
+            <p class="hint-light">Если человек не переходил по ссылке, а просто написал вам в Telegram — он может сообщить этот промокод при оплате.</p>
+          </div>
+          <button class="btn btn-dark" id="copy-code">Копировать код</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-visits">0</div>
+        <div class="stat-label">Переходов<br>по ссылке</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-payments">0</div>
+        <div class="stat-label">Оплат<br>приглашённых</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-num" id="stat-commission">0 ₽</div>
+        <div class="stat-label">Комиссия<br>всего</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-pending">0 ₽</div>
+        <div class="stat-label">К выплате</div>
+      </div>
+    </div>
+
+    <!-- Recent payments -->
+    <div class="card">
+      <h3>История оплат</h3>
+      <p class="hint" style="margin-bottom: 16px;">Последние 10 оплат по вашим приглашениям. Статус «К выплате» обновляется после того, как комиссия вам отправлена.</p>
+      <div id="payments-table-wrap">
+        <table id="payments-table">
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Приглашённый</th>
+              <th>Оплата</th>
+              <th>Комиссия</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="payments-tbody"></tbody>
+        </table>
+      </div>
+      <div id="no-payments" class="empty" hidden>
+        <p><strong>Пока оплат нет.</strong></p>
+        <p>Поделитесь своей реферальной ссылкой выше с теми, кому может быть интересен курс. Каждая оплата по вашей ссылке приносит вам 10% комиссии.</p>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="card">
+      <h3 style="margin-bottom: 12px;">Как приглашать эффективно</h3>
+      <p style="margin-bottom: 10px;"><strong>1.</strong> Поделитесь ссылкой в своих соцсетях, Telegram-канале или личных чатах.</p>
+      <p style="margin-bottom: 10px;"><strong>2.</strong> Расскажите коротко, что курс дал лично вам — это работает лучше любой рекламы.</p>
+      <p style="margin-bottom: 10px;"><strong>3.</strong> Напомните, что по вашей ссылке человек получает <strong>скидку 10%</strong> — это хороший стимул перейти именно по ней, а не искать курс самостоятельно.</p>
+      <p><strong>4.</strong> Если человек уже начал общаться с вами напрямую — дайте ему промокод, чтобы он не забыл получить скидку при оплате.</p>
+    </div>
+
+    <button class="btn btn-secondary" id="logout" style="margin-top: 8px;">Выйти из кабинета</button>
+
+  </div>
+
+</main>
+
+<footer class="wrap">
+  <p>Мир Элли · партнёрская программа · прогресс хранится на сервере</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// =====================================================
+//  КОНФИГУРАЦИЯ
+// =====================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwt0fyqFxyKrbajAUP8o0IFtcLiyEbcQOCp_4V8aEJfcrP9xrR6WpXOB51P1vfQYa1aBQ/exec";
+const TOKEN_STORAGE_KEY = "elli_affiliate_token_v1";
+
+// =====================================================
+//  СОСТОЯНИЕ
+// =====================================================
+let currentToken = null;
+let refreshTimer = null;
+
+// =====================================================
+//  INIT
+// =====================================================
+(function init() {
+  // 1) Сначала ищем ?p=TOKEN в URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const tokenFromUrl = urlParams.get('p');
+
+  // 2) Если нет в URL — ищем в localStorage
+  const tokenFromStorage = localStorage.getItem(TOKEN_STORAGE_KEY);
+
+  const token = tokenFromUrl || tokenFromStorage;
+
+  if (token) {
+    // Сохраняем в localStorage (если пришёл из URL)
+    if (tokenFromUrl && tokenFromUrl !== tokenFromStorage) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, tokenFromUrl);
+    }
+    loadDashboard(token);
+  } else {
+    showLogin();
+  }
+
+  // Слушатели
+  document.getElementById('login-btn').addEventListener('click', handleLogin);
+  document.getElementById('token-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleLogin();
+  });
+  document.getElementById('retry-btn').addEventListener('click', function() {
+    if (currentToken) loadDashboard(currentToken);
+  });
+  document.getElementById('logout').addEventListener('click', handleLogout);
+  document.getElementById('copy-link').addEventListener('click', function() {
+    copyToClipboard(document.getElementById('ref-link').value, 'Ссылка скопирована');
+  });
+  document.getElementById('copy-code').addEventListener('click', function() {
+    copyToClipboard(document.getElementById('promo-code').textContent, 'Промокод скопирован');
+  });
+})();
+
+// =====================================================
+//  LOGIN
+// =====================================================
+function handleLogin() {
+  const input = document.getElementById('token-input');
+  const errBox = document.getElementById('login-error');
+  const token = input.value.trim();
+
+  errBox.hidden = true;
+
+  if (!token) {
+    showLoginError('Введите токен доступа');
+    return;
+  }
+  if (token.length < 10) {
+    showLoginError('Токен слишком короткий. Проверьте, что скопировали его полностью.');
+    return;
+  }
+
+  loadDashboard(token);
+}
+
+function showLoginError(msg) {
+  const errBox = document.getElementById('login-error');
+  errBox.textContent = msg;
+  errBox.hidden = false;
+}
+
+function showLogin() {
+  hideAll();
+  document.getElementById('login-section').hidden = false;
+}
+
+function handleLogout() {
+  localStorage.removeItem(TOKEN_STORAGE_KEY);
+  currentToken = null;
+  if (refreshTimer) clearTimeout(refreshTimer);
+  // Убираем ?p=... из URL
+  if (window.location.search) {
+    history.replaceState(null, '', window.location.pathname);
+  }
+  showLogin();
+  document.getElementById('token-input').value = '';
+}
+
+// =====================================================
+//  LOAD DASHBOARD
+// =====================================================
+async function loadDashboard(token) {
+  currentToken = token;
+  hideAll();
+  document.getElementById('loading').hidden = false;
+
+  try {
+    const url = APPS_SCRIPT_URL + '?action=stats&token=' + encodeURIComponent(token) + '&_t=' + Date.now();
+    const res = await fetch(url, { method: 'GET' });
+
+    if (!res.ok) {
+      throw new Error('Сервер вернул ошибку ' + res.status);
+    }
+
+    const data = await res.json();
+
+    if (data.error) {
+      // Невалидный токен → форма входа
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      showLogin();
+      showLoginError('Токен недействителен. Проверьте ссылку или обратитесь к автору курса.');
+      return;
+    }
+
+    if (!data.ok) {
+      throw new Error('Неожиданный ответ сервера');
+    }
+
+    renderDashboard(data);
+    // Автообновление каждые 60 секунд
+    if (refreshTimer) clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(function() { loadDashboard(currentToken); }, 60000);
+
+  } catch (err) {
+    showError('Не удалось подключиться к серверу', err.message + '. Проверьте интернет-соединение и попробуйте снова.');
+  }
+}
+
+// =====================================================
+//  RENDER DASHBOARD
+// =====================================================
+function renderDashboard(data) {
+  hideAll();
+  document.getElementById('dashboard').hidden = false;
+
+  const partner = data.partner;
+  const stats = data.stats;
+
+  // Имя
+  document.getElementById('partner-name').textContent = partner.name || 'Партнёр';
+
+  // Ссылка
+  document.getElementById('ref-link').value = data.referral_link || '';
+
+  // Промокод
+  document.getElementById('promo-code').textContent = partner.code || '—';
+
+  // Статистика
+  document.getElementById('stat-visits').textContent = stats.visits || 0;
+  document.getElementById('stat-payments').textContent = stats.payments || 0;
+  document.getElementById('stat-commission').textContent = formatMoney(stats.total_commission || 0);
+  document.getElementById('stat-pending').textContent = formatMoney(stats.pending_commission || 0);
+
+  // Таблица оплат
+  const tbody = document.getElementById('payments-tbody');
+  const noPay = document.getElementById('no-payments');
+  const table = document.getElementById('payments-table');
+
+  const payments = data.recent_payments || [];
+  if (payments.length === 0) {
+    table.hidden = true;
+    noPay.hidden = false;
+  } else {
+    table.hidden = false;
+    noPay.hidden = true;
+    tbody.innerHTML = payments.map(function(p) {
+      const tag = p.paid_out
+        ? '<span class="tag tag-paid">Выплачено</span>'
+        : '<span class="tag tag-pending">К выплате</span>';
+      return '<tr>' +
+        '<td>' + escapeHtml(p.date) + '</td>' +
+        '<td>' + escapeHtml(p.student) + '</td>' +
+        '<td>' + formatMoney(p.amount) + '</td>' +
+        '<td><strong>' + formatMoney(p.commission) + '</strong></td>' +
+        '<td>' + tag + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+}
+
+// =====================================================
+//  UTILS
+// =====================================================
+function hideAll() {
+  document.getElementById('loading').hidden = true;
+  document.getElementById('login-section').hidden = true;
+  document.getElementById('dashboard').hidden = true;
+  document.getElementById('error-section').hidden = true;
+}
+
+function showError(title, text) {
+  hideAll();
+  document.getElementById('error-section').hidden = false;
+  document.getElementById('error-title').textContent = title;
+  document.getElementById('error-text').textContent = text;
+}
+
+function formatMoney(n) {
+  const num = Number(n) || 0;
+  // Формат: 1 250 ₽ (с разделением разрядов неразрывным пробелом)
+  return num.toLocaleString('ru-RU') + ' ₽';
+}
+
+function escapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function copyToClipboard(text, successMsg) {
+  // Современный API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showToast(successMsg);
+    }).catch(function() {
+      fallbackCopy(text, successMsg);
+    });
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(successMsg); }
+  catch (e) { showToast('Не удалось скопировать'); }
+  document.body.removeChild(ta);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2200);
+}
+</script>
+
+</body>
+</html>
