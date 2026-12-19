@@ -13,6 +13,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="styles-lend2.css" />
+    <link rel="stylesheet" href="testimonials.css" />
   </head>
   <body>
     <header class="site-header">
@@ -40,8 +41,9 @@
             <p class="eyebrow">10-недельная практика для детей и взрослых</p>
             <h1>Вернуться к себе — и стать ближе к тем, кто рядом</h1>
             <p class="hero-lead">
-              Практики, медитации и живые встречи. Проходите курс самостоятельно, вместе
-              с ребёнком или всей семьёй — в своём темпе и в удобном формате.
+              Сказка, медитация и живые встречи — десять недель в одном мягком ритме.
+              Для себя, для ребёнка, для всей семьи. Без спешки и без оценок —
+              только вы и то, что внутри.
             </p>
             <div class="hero-actions">
               <a class="button button-primary" href="#pricing">Выбрать доступ <span aria-hidden="true">→</span></a>
@@ -74,8 +76,9 @@
             <p class="eyebrow eyebrow-dark">Знакомо?</p>
             <h2 id="problem-title">Как вернуть себе опору, когда день снова идёт не по плану</h2>
             <p>
-              Сложные эмоции не исчезают по команде. Но можно научиться замечать их раньше,
-              делать паузу и выбирать, как действовать дальше.
+              Сложные эмоции не исчезают по команде — ни у взрослых, ни у детей.
+              Но можно научиться замечать их раньше, делать маленькую паузу
+              и выбирать, как действовать дальше. Не идеально — а бережнее к себе и близким.
             </p>
           </div>
 
@@ -96,6 +99,16 @@
               <p>Хочется отвечать мягче, но в напряжённый момент привычка оказывается сильнее.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO CAROUSEL: главные отзывы ============ -->
+      <!-- Заполняется автоматически из testimonials.js (featured: true) -->
+      <section class="testimonials-hero-strip" aria-label="Отзывы учеников" hidden>
+        <div class="container">
+          <span class="ths-quote-mark" aria-hidden="true">“</span>
+          <div class="ths-content" data-carousel-content></div>
+          <div class="ths-dots" data-carousel-dots role="tablist"></div>
         </div>
       </section>
 
@@ -245,6 +258,23 @@
         </div>
       </section>
 
+      <!-- ============ FULL TESTIMONIALS SECTION ============ -->
+      <section class="testimonials-section" aria-labelledby="testimonials-title" hidden>
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Отзывы учеников</p>
+            <h2 id="testimonials-title">Что курс дал тем, кто уже прошёл</h2>
+            <p>Текстовые, голосовые и видео-отзывы наших студентов. Реальные истории — без прикрас.</p>
+          </div>
+          <div class="testimonials-grid"></div>
+          <div class="t-placeholder" hidden>
+            <div class="placeholder-icon" aria-hidden="true">✦</div>
+            <p>Здесь появятся первые отзывы, когда студенты поделятся опытом.
+            Курс молодой и растёт — и каждая история помогает кому-то решиться начать.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" class="section pricing-section" aria-labelledby="pricing-title">
         <div class="container">
           <div class="section-heading pricing-heading">
@@ -373,5 +403,6 @@
       </div>
     </footer>
     <script src="affiliate.js"></script>
+    <script src="testimonials.js"></script>
   </body>
 </html>
