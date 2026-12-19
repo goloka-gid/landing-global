@@ -1,0 +1,282 @@
+/* ============================================================
+   Секция отзывов — стили
+   Подключается в index.html после styles-lend2.css:
+   <link rel="stylesheet" href="testimonials.css">
+   ============================================================ */
+
+:root {
+  --t-navy: #11162f;
+  --t-navy-2: #1a2342;
+  --t-violet: #332b51;
+  --t-gold: #f1cf7a;
+  --t-gold-dim: #c9a85e;
+  --t-ink: #252c40;
+  --t-muted: #5c6272;
+  --t-paper: #f7f5f0;
+  --t-line: #dedbd4;
+  --t-white: #fff;
+  --t-radius: 12px;
+}
+
+/* ============ HERO CAROUSEL (тонкая полоса после hero) ============ */
+
+.testimonials-hero-strip {
+  background: var(--t-navy);
+  color: #fff7e4;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.testimonials-hero-strip[hidden] { display: none; }
+
+.testimonials-hero-strip .container {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ths-quote-mark {
+  font: 56px/0.8 Georgia, serif;
+  color: var(--t-gold);
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.ths-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ths-quote {
+  font: 19px/1.45 Georgia, serif;
+  font-style: italic;
+  color: #fff7e4;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.ths-author {
+  font-size: 13px;
+  color: var(--t-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.ths-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ths-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 0;
+  padding: 0;
+}
+.ths-dot.active { background: var(--t-gold); }
+.ths-dot:hover { background: rgba(241, 207, 122, 0.6); }
+
+@media (max-width: 700px) {
+  .testimonials-hero-strip { padding: 20px 0; }
+  .testimonials-hero-strip .container { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .ths-quote-mark { font-size: 36px; margin-top: 0; }
+  .ths-quote { font-size: 16px; }
+  .ths-dots { align-self: flex-end; }
+}
+
+/* ============ FULL TESTIMONIALS SECTION ============ */
+
+.testimonials-section {
+  padding: 64px 0 56px;
+  background: var(--t-paper);
+}
+.testimonials-section[hidden] { display: none; }
+
+.testimonials-section .section-heading {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.testimonials-section .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--t-gold-dim);
+  margin-bottom: 8px;
+}
+.testimonials-section h2 {
+  font: 30px/1.2 Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--t-ink);
+  margin-bottom: 12px;
+}
+.testimonials-section .section-heading p {
+  font-size: 16px;
+  color: var(--t-muted);
+  line-height: 1.55;
+}
+
+/* ============ ТИПЫ КАРТОЧЕК ============ */
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.t-card {
+  background: var(--t-white);
+  border: 1px solid var(--t-line);
+  border-radius: var(--t-radius);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.t-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(17, 22, 47, 0.08);
+  border-color: var(--t-gold-dim);
+}
+
+.t-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.t-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.t-type-badge.type-text  { background: #e8eaf6; color: #3949ab; }
+.t-type-badge.type-audio { background: #e0f2f1; color: #00897b; }
+.t-type-badge.type-video { background: #fce4ec; color: #c2185b; }
+.t-type-badge.type-youtube { background: #fce4ec; color: #c2185b; }
+
+.t-card-date {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--t-muted);
+}
+
+.t-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.t-author-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t-ink);
+}
+.t-author-context {
+  font-size: 13px;
+  color: var(--t-muted);
+}
+
+/* Цитата (короткая) */
+.t-quote {
+  font: 16px/1.5 Georgia, serif;
+  font-style: italic;
+  color: var(--t-ink);
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+/* Полный текст отзыва */
+.t-full-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--t-ink);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Аудио плеер */
+.t-audio-player {
+  width: 100%;
+  margin-top: 4px;
+  border-radius: 8px;
+}
+.t-audio-player::-webkit-media-controls-panel {
+  background-color: #f4f1ea;
+}
+
+/* Видео плеер (mp4) */
+.t-video-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+.t-video-wrap video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* YouTube embed */
+.t-yt-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.t-yt-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Placeholder когда отзывов нет */
+.t-placeholder {
+  border: 1px dashed #bcb8af;
+  border-radius: var(--t-radius);
+  padding: 40px 28px;
+  text-align: center;
+  background: rgba(255,255,255,0.5);
+}
+.t-placeholder p {
+  color: var(--t-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.t-placeholder .placeholder-icon {
+  font-size: 36px;
+  color: var(--t-gold-dim);
+  margin-bottom: 12px;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .testimonials-section { padding: 44px 0 36px; }
+  .testimonials-section h2 { font-size: 24px; }
+  .testimonials-grid { grid-template-columns: 1fr; gap: 14px; }
+  .t-card { padding: 18px 16px; gap: 12px; }
+  .t-quote { font-size: 15px; }
+}
