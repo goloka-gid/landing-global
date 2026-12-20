@@ -171,6 +171,15 @@
   // ============================================================
   // Баннер
   // ============================================================
+
+  // Название курса берём из заголовка страницы: на лендинге и payment.html
+  // «Магия внутри», на страницах первого курса — «Мир Элли».
+  function getCourseName() {
+    var t = (document.title || '').toLowerCase();
+    if (t.indexOf('магия внутри') !== -1) return '«Магия внутри»';
+    return '«Мир Элли»';
+  }
+
   function showBanner(code) {
     if (document.getElementById('elli-affiliate-banner')) return;
     injectStyles();
@@ -185,7 +194,7 @@
         '<div class="elli-aff-content">' +
           '<div class="elli-aff-icon">🎁</div>' +
           '<div class="elli-aff-text">' +
-            '<strong>Вам подарили скидку 10% на курс «Мир Элли»</strong>' +
+            '<strong>Вам подарили скидку 10% на курс ' + getCourseName() + '</strong>' +
             '<span>При оплате сообщите промокод: <code>' + escapeHtml(code) + '</code></span>' +
           '</div>' +
         '</div>' +
